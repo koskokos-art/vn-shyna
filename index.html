@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шиномонтаж — сезонний прайс</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#242018;--paper:#F3EFE6;--card:#FBF8F1;--line:#DED6C6;--muted:#7A7264;--accent:#8A4B2A;--green:#3E5B41;--disp:"Bitter",Georgia,serif;--body:"Inter",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.62 var(--body)}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;font-family:var(--disp);font-weight:600;letter-spacing:-.01em;line-height:1.08}
+h1{font-size:clamp(32px,4.4vw,58px)}
+h2{font-size:clamp(23px,2.8vw,36px)}
+h3{font-size:19px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 26px}
+.lbl{font-family:var(--disp);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(243,239,230,.92);backdrop-filter:blur(8px);z-index:20}
+.top__in{display:flex;align-items:center;gap:20px;height:62px}
+.brand{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.04em}
+.brand .logo{height:30px;width:auto}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px;color:#4C463B}
+.top nav a:hover{color:var(--accent)}
+.tel{font-family:var(--disp);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--ink);padding-bottom:2px}
+
+/* hero with season switch */
+.hero{padding:clamp(30px,4vw,58px) 0 clamp(24px,3vw,40px);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{margin:14px 0 16px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:#4A4438;max-width:44ch}
+.season{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:var(--card);margin-top:22px}
+.season button{border:0;background:transparent;font-family:var(--disp);font-weight:600;font-size:13.5px;padding:8px 16px;border-radius:999px;cursor:pointer;color:#5A5347}
+.season button.on{background:var(--ink);color:#F7F4EC}
+.price-big{margin-top:26px;display:flex;align-items:baseline;gap:10px}
+.price-big b{font-family:var(--disp);font-size:clamp(38px,5vw,58px);font-weight:700;letter-spacing:-.02em}
+.price-big span{color:var(--muted);font-size:14px}
+.hero__fig{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 34px 60px -46px rgba(36,32,24,.7)}
+.hero__fig img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero__fig .stamp{position:absolute;left:16px;bottom:16px;background:rgba(36,32,24,.72);color:#F7F4EC;border-radius:999px;
+padding:7px 14px;font-size:12px;backdrop-filter:blur(6px)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:14px 24px;
+font-family:var(--disp);font-weight:600;font-size:15px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#F8F5EE;transition:.16s}
+.btn:hover{background:var(--accent);border-color:var(--accent)}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:#F8F5EE}
+.btn--wide{width:100%}
+
+.sec{padding:clamp(38px,4.6vw,74px) 0;border-top:1px solid var(--line)}
+.sec__h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:22px}
+.sec__h > p{color:var(--muted);font-size:15px;max-width:34ch;text-align:right}
+.sec__h p.lbl{max-width:none;text-align:left}
+
+/* radius table */
+.rt{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rt th{font-family:var(--disp);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+padding:12px 18px;text-align:left;border-bottom:1px solid var(--line);background:#F7F3EA}
+.rt td{padding:15px 18px;border-bottom:1px solid #EEE7D9;font-size:15.5px}
+.rt tr:last-child td{border-bottom:0}
+.rt td:last-child{text-align:right;font-family:var(--disp);font-weight:700;white-space:nowrap;font-size:16.5px}
+.rt small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+
+/* 30 minutes */
+.mins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mins div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.mins b{font-family:var(--disp);font-size:12px;letter-spacing:.12em;color:var(--accent)}
+.mins h3{margin:9px 0 6px;font-size:17px}
+.mins p{color:#4A4438;font-size:14.5px}
+
+/* booking */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3.6vw,56px);align-items:start}
+.form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.4vw,28px);display:grid;gap:12px}
+.slots{display:flex;gap:6px;flex-wrap:wrap}
+.slot{position:relative;cursor:pointer;font-size:0}
+.slot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.slot span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:13.5px;font-family:var(--disp);background:var(--paper)}
+.slot input:checked + span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fld{display:grid;gap:6px;font-family:var(--disp);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fld input,.fld select{border:1px solid var(--line);border-radius:10px;padding:12px 13px;font:15.5px var(--body);color:var(--ink);background:#fff}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--muted);line-height:1.45}
+.chk input{appearance:none;width:15px;height:15px;border:1px solid #CFC6B4;border-radius:4px;margin-top:2px;flex:0 0 auto;position:relative}
+.chk input:checked{background:var(--ink);border-color:var(--ink)}
+.chk input:checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border-right:1.7px solid #fff;border-bottom:1.7px solid #fff;transform:rotate(40deg)}
+.err{font-size:12.5px;color:#8E2A1F;background:#F8EDE8;border-radius:8px;padding:9px 11px}
+.done{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;text-align:center}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:17px 0;font-family:var(--disp);font-size:16.5px;font-weight:600;display:flex;justify-content:space-between;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent)}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:#4A4438;font-size:15px;padding:0 40px 18px 0}
+
+footer{padding:30px 0 46px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+@media(max-width:900px){
+  .hero,.book{grid-template-columns:1fr}
+  .mins{grid-template-columns:1fr 1fr}
+  .top nav{display:none}
+  .sec__h{flex-direction:column;align-items:flex-start}
+  .sec__h p{text-align:left}
+}
+@media(max-width:560px){.mins,.row2{grid-template-columns:1fr}}
+.note{color:#4A4438;font-size:14.5px;max-width:62ch;padding:12px 14px;border-left:2px solid var(--accent);background:#fff}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.place{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:18px 20px;
+background:#fff;text-decoration:none;color:inherit;transition:border-color .15s}
+.place:hover{border-color:var(--ink)}
+.place b{font-family:var(--disp);font-size:17px;font-weight:600}
+.place__tel{font-family:var(--disp);font-size:15px;color:var(--accent)}
+.place__go{font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+@media(max-width:700px){.places{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#"><img class="logo" id="logo" src="assets/logo.png" alt="" hidden><span id="brandName">ШИНОМОНТАЖ</span></a>
+    <nav><a href="#price">Ціни</a><a href="#how">Як працюємо</a><a href="#book">Запис</a><a href="#faq">Питання</a></nav>
+    <a class="tel" href="tel:+380000000000">+380 __ ___ __ __</a>
+  </div>
+</header>
+
+<section class="wrap hero">
+  <div>
+    <p class="lbl">Сезонний прайс · 2026</p>
+    <h1>Перевзутись <em>за 40 хвилин</em>, а не за півдня</h1>
+    <p>Записуєтесь на час — машину беремо одразу. Монтаж, балансування й герметизація в одній ціні, без «доплат за складність».</p>
+
+    <div class="season" id="season">
+      <button class="on" data-season="winter">Зима</button>
+      <button data-season="summer">Літо</button>
+    </div>
+
+    <div class="price-big"><b id="wheelPrice">420 ₴</b><span id="wheelNote">за колесо R16–R17, сезон зими</span></div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+      <a class="btn" href="#book">Записатися на час</a>
+      <a class="btn btn--ghost" href="#price">Повний прайс</a>
+    </div>
+  </div>
+  <figure class="hero__fig">
+    <img src="assets/hero-900.webp" alt="Шиномонтаж" fetchpriority="high">
+    <span class="stamp">Комплект — 40 хвилин</span>
+  </figure>
+</section>
+
+
+<section class="sec" id="places">
+  <div class="wrap">
+    <div class="sec__h"><div><p class="lbl">Адреси</p><h2 style="margin-top:10px">Дві точки у Вінниці</h2></div>
+    <p>Обидві працюють за записом — передзвоніть, щоб не стояти в черзі.</p></div>
+    <div class="places">
+      <a class="place" href="tel:+380731992702">
+        <b>Гетьмана Мазепи, 43а</b>
+        <span class="place__tel">+380 73 199 27 02</span>
+        <span class="place__go">Зателефонувати →</span>
+      </a>
+      <a class="place" href="tel:+380988421611">
+        <b>Немирівське шосе, 21</b>
+        <span class="place__tel">+380 98 842 16 11</span>
+        <span class="place__go">Зателефонувати →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="price">
+  <div class="wrap">
+    <div class="sec__h"><div><p class="lbl">01 — Прайс</p><h2 style="margin-top:10px">Ціна за колесо</h2></div>
+    <p>Робота без урахування вартості вентилів і грузиків — вони вже в ціні.</p></div>
+    <table class="rt">
+      <thead><tr><th>Радіус</th><th>Що входить</th><th>Ціна</th></tr></thead>
+      <tbody>
+        <tr><td>R13–R15</td><td>Демонтаж, монтаж, герметизація борту</td><td>350 ₴</td></tr>
+        <tr><td>R16–R17<small>Найчастіший розмір</small></td><td>Демонтаж, монтаж, балансування, грузики</td><td>420 ₴</td></tr>
+        <tr><td>R18–R20</td><td>Низький профіль, обережний монтаж</td><td>480 ₴</td></tr>
+        <tr><td>Балансування</td><td>Стенд, роздрук параметрів</td><td>80 ₴</td></tr>
+        <tr><td>Ремонт проколу</td><td>Джгут або латка зсередини</td><td>150 ₴</td></tr>
+        <tr><td>Сезонне зберігання</td><td>Комплект, маркування, сухе приміщення</td><td>1 200 ₴/сезон</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:14px">Також в нас обладнання фірми Hunter (США), що гарантує якість балансування та гарний результат.</p>
+    <p class="lbl" style="margin-top:10px;text-transform:none;letter-spacing:0">У сезон пік ціна може бути вищою — попереджаємо до початку робіт.</p>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec__h"><div><p class="lbl">02 — Процес</p><h2 style="margin-top:10px">Що відбувається за 40 хвилин</h2></div></div>
+    <div class="mins">
+      <div><b>00–05</b><h3>Огляд</h3><p>Дивимось диски, борт, тиск. Кажемо, якщо потрібна правка.</p></div>
+      <div><b>05–20</b><h3>Демонтаж</h3><p>Знімаємо, чистимо борт, перевіряємо герметичність.</p></div>
+      <div><b>20–35</b><h3>Монтаж і баланс</h3><p>Ставимо, балансуємо на стенді Hunter (США), ставимо нові грузики.</p></div>
+      <div><b>35–40</b><h3>Тиск і контроль</h3><p>Виставляємо тиск по регламенту авто, затягуємо моментом.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="book">
+  <div class="wrap book">
+    <div>
+      <p class="lbl">03 — Запис</p>
+      <h2 style="margin:10px 0 12px">Записатися на час</h2>
+      <p style="color:#4A4438;max-width:42ch">У сезон без запису черга 1–2 години. З записом — під'їжджаєте до свого часу й одразу в роботу.</p>
+      <div class="mins" style="grid-template-columns:1fr 1fr;margin-top:24px">
+        <div><b>Гарантія</b><h3>14 днів</h3><p>Підтравлює — виправляємо без оплати.</p></div>
+        <div><b>Оплата</b><h3>Картка</h3><p>Готівка або картка, чек завжди.</p></div>
+      </div>
+    </div>
+    <form class="form" id="leadForm" novalidate>
+      <div class="slots">
+        <label class="slot"><input type="radio" name="time" value="09:00"><span>09:00</span></label>
+        <label class="slot"><input type="radio" name="time" value="10:30" checked><span>10:30</span></label>
+        <label class="slot"><input type="radio" name="time" value="12:00"><span>12:00</span></label>
+        <label class="slot"><input type="radio" name="time" value="14:00"><span>14:00</span></label>
+        <label class="slot"><input type="radio" name="time" value="16:00"><span>16:00</span></label>
+        <label class="slot"><input type="radio" name="time" value="18:00"><span>18:00</span></label>
+      </div>
+      <div class="row2">
+        <label class="fld">Ім'я<input type="text" name="name" placeholder="Андрій" autocomplete="name" required maxlength="60"></label>
+        <label class="fld">Телефон<input type="tel" name="phone" placeholder="+380 __ ___ __ __" autocomplete="tel" required></label>
+      </div>
+      <label class="fld">Що потрібно
+        <select name="service"><option>Комплект шин</option><option>Одне колесо</option><option>Ремонт проколу</option><option>Правка диска</option><option>Зберігання</option></select>
+      </label>
+      <label class="chk"><input type="checkbox" name="consent" required><span>Погоджуюсь на обробку даних для запису</span></label>
+      <p class="err" id="formErr" hidden></p>
+      <button class="btn btn--wide" type="submit" id="leadBtn">Записатися</button>
+    </form>
+    <div class="done" id="leadDone" hidden><h3>Заявку прийнято</h3><p style="margin-top:6px;color:var(--muted)">Передзвонимо протягом 15 хвилин. Якщо потрібно швидше — <a href="tel:+380731992702">+380 73 199 27 02</a> або <a href="tel:+380988421611">+380 98 842 16 11</a>.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec__h"><div><p class="lbl">04 — Питання</p><h2 style="margin-top:10px">Коротко</h2></div></div>
+    <div class="faq">
+      <details><summary>Скільки триває комплект?</summary><p>30–50 хвилин разом із балансуванням. Позачергово в сезон — 1–2 години.</p></details>
+      <details><summary>Чи можна без запису?</summary><p>Можна, але в жовтні-листопаді й березні краще записатись: жива черга 1–2 години.</p></details>
+      <details><summary>Робите правку литих дисків?</summary><p>Так, на стенді. Ціну називаємо після огляду — залежить від деформації.</p></details>
+      <details><summary>Зберігаєте шини на сезон?</summary><p>Так, 1 200 ₴ за сезон: маркуємо, зберігаємо в сухому, привозимо до сезону.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>Гетьмана Мазепи, 43а · <a href="tel:+380731992702">+380 73 199 27 02</a></span>
+    <span>Немирівське шосе, 21 · <a href="tel:+380988421611">+380 98 842 16 11</a></span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const prices = {winter:{p:'420 ₴', n:'за колесо R16–R17, сезон зими'}, summer:{p:'380 ₴', n:'за колесо R16–R17, сезон літа'}};
+  const box = document.getElementById('season'), p = document.getElementById('wheelPrice'), n = document.getElementById('wheelNote');
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    box.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    const d = prices[b.dataset.season];
+    p.textContent = d.p; n.textContent = d.n;
+  });
+
+  const form = document.getElementById('leadForm'), err = document.getElementById('formErr');
+  const phone = form.querySelector('[name=phone]');
+  phone.addEventListener('input', () => {
+    let d = phone.value.replace(/\D/g,'');
+    if (d.startsWith('380')) d = d.slice(2); else if (d.startsWith('80')) d = d.slice(1); else if (d.startsWith('0')) d = d.slice(1);
+    d = d.slice(0,9); let o='+380';
+    if (d.length) o+=' '+d.slice(0,2); if (d.length>2) o+=' '+d.slice(2,5);
+    if (d.length>5) o+=' '+d.slice(5,7); if (d.length>7) o+=' '+d.slice(7,9);
+    phone.value = o;
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault(); err.hidden = true;
+    const fd = new FormData(form);
+    if ((fd.get('name')||'').trim().length < 2) { err.hidden=false; err.textContent='Вкажіть імʼя'; return; }
+    if ((fd.get('phone')||'').replace(/\D/g,'').length !== 12) { err.hidden=false; err.textContent='Телефон у форматі +380 XX XXX XX XX'; return; }
+    if (fd.get('consent') !== 'on') { err.hidden=false; err.textContent='Потрібна згода на обробку даних'; return; }
+    form.hidden = true; document.getElementById('leadDone').hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
