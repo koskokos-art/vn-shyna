@@ -23,9 +23,10 @@ h3{font-size:19px}
 .lbl{font-family:var(--disp);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 
 .top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(243,239,230,.92);backdrop-filter:blur(8px);z-index:20}
-.top__in{display:flex;align-items:center;gap:20px;height:62px}
+.top__in{display:flex;align-items:center;gap:20px;height:78px}
 .brand{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.04em}
-.brand .logo{height:44px;width:auto}
+.brand .logo{height:clamp(52px,4.4vw,68px);width:auto}
+@media(max-width:860px){.top__in{height:66px}.brand .logo{height:52px}}
 .brand{display:inline-flex;align-items:center;gap:10px}
 .top nav{margin-left:auto;display:flex;gap:16px;font-size:14px;color:#4C463B}
 .top nav a:hover{color:var(--accent)}
