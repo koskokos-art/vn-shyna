@@ -25,11 +25,14 @@ h3{font-size:19px}
 .top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(243,239,230,.92);backdrop-filter:blur(8px);z-index:20}
 .top__in{display:flex;align-items:center;gap:20px;height:62px}
 .brand{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.04em}
-.brand .logo{height:30px;width:auto}
+.brand .logo{height:44px;width:auto}
 .brand{display:inline-flex;align-items:center;gap:10px}
 .top nav{margin-left:auto;display:flex;gap:16px;font-size:14px;color:#4C463B}
 .top nav a:hover{color:var(--accent)}
-.tel{font-family:var(--disp);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.tel{font-family:var(--disp);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--ink);padding-bottom:2px;white-space:nowrap}
+.tops{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.tops .tel2{font-size:13.5px;border-bottom:none;border-top:1px solid var(--line);padding-top:5px;color:#4A4438}
+@media(max-width:860px){.tops{display:none}}
 
 /* hero with season switch */
 .hero{padding:clamp(30px,4vw,58px) 0 clamp(24px,3vw,40px);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center}
@@ -127,9 +130,12 @@ background:#fff;text-decoration:none;color:inherit;transition:border-color .15s}
 
 <header class="top">
   <div class="wrap top__in">
-    <a class="brand" href="#"><img class="logo" id="logo" src="assets/logo.png" alt="" hidden><span id="brandName">ШИНОМОНТАЖ</span></a>
+    <a class="brand" href="#" aria-label="ШинOFF"><img class="logo" src="assets/logo.png" alt="ШинOFF — шиномонтаж у Вінниці" width="480" height="226"></a>
     <nav><a href="#price">Ціни</a><a href="#how">Як працюємо</a><a href="#book">Запис</a><a href="#faq">Питання</a></nav>
-    <a class="tel" href="tel:+380731992702">+380 73 199 27 02</a>
+    <div class="tops">
+      <a class="tel" href="tel:+380731992702">+380 73 199 27 02</a>
+      <a class="tel tel2" href="tel:+380988421611">+380 98 842 16 11</a>
+    </div>
   </div>
 </header>
 
@@ -183,7 +189,7 @@ background:#fff;text-decoration:none;color:inherit;transition:border-color .15s}
     <p>Робота без урахування вартості вентилів і грузиків — вони вже в ціні.</p></div>
     <table class="rt">
       <thead><tr><th>Радіус</th><th>Що входить</th><th>Ціна</th></tr></thead>
-      <tbody>
+      <tbody id="priceRows">
         <tr><td>R13–R15</td><td>Демонтаж, монтаж, герметизація борту</td><td>350 ₴</td></tr>
         <tr><td>R16–R17<small>Найчастіший розмір</small></td><td>Демонтаж, монтаж, балансування, грузики</td><td>420 ₴</td></tr>
         <tr><td>R18–R20</td><td>Низький профіль, обережний монтаж</td><td>480 ₴</td></tr>
@@ -266,7 +272,7 @@ background:#fff;text-decoration:none;color:inherit;transition:border-color .15s}
 
 <script>
 (() => {
-  const prices = {winter:{p:'420 ₴', n:'за колесо R16–R17, сезон зими'}, summer:{p:'380 ₴', n:'за колесо R16–R17, сезон літа'}};
+  let prices = {winter:{p:'420 ₴', n:'за колесо R16–R17, сезон зими'}, summer:{p:'380 ₴', n:'за колесо R16–R17, сезон літа'}};
   const box = document.getElementById('season'), p = document.getElementById('wheelPrice'), n = document.getElementById('wheelNote');
   box.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -275,6 +281,28 @@ background:#fff;text-decoration:none;color:inherit;transition:border-color .15s}
     const d = prices[b.dataset.season];
     p.textContent = d.p; n.textContent = d.n;
   });
+
+  // ціни з data/prices.csv — їх міняє адмінка
+  fetch('data/prices.csv?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => r.ok ? r.text() : Promise.reject(new Error('csv')))
+    .then(txt => {
+      const rows = txt.replace(/^\uFEFF/, '').trim().split(/\r?\n/).map(l => l.split(';'));
+      let html = '';
+      rows.forEach((c, i) => {
+        const k = (c[0] || '').trim(), v = (c[1] || '').trim(), pr = (c[2] || '').trim();
+        if (!k) return;
+        const low = k.toLowerCase();
+        if (i === 0 && /ключ|розділ/.test(low)) return;
+        if (low === 'зима') { prices.winter.p = pr; return; }
+        if (low === 'літо' || low === 'лито') { prices.summer.p = pr; return; }
+        html += '<tr><td>' + k + '</td><td>' + (v === '-' ? '' : v) + '</td><td>' + pr + '</td></tr>';
+      });
+      if (html) document.getElementById('priceRows').innerHTML = html;
+      const on = box.querySelector('button.on');
+      const d = prices[on ? on.dataset.season : 'winter'];
+      p.textContent = d.p; n.textContent = d.n;
+    })
+    .catch(() => {});
 
   const form = document.getElementById('leadForm'), err = document.getElementById('formErr');
   const phone = form.querySelector('[name=phone]');
