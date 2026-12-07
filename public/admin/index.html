@@ -73,7 +73,7 @@ a{color:var(--accent)}
 
 <script>
 (() => {
-  const FN = '/.netlify/functions/save-price';
+  const FN = '/api/save-price';
   const CSV = '/data/prices.csv';
   const $ = s => document.querySelector(s);
   const status = (m, ok) => { const e = $('#status'); e.className = 'status ' + (ok ? 'ok' : 'err'); e.textContent = m; };
