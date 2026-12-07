@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Керування цінами — ШинOFF</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3EFE6;--card:#fff;--ink:#24201A;--muted:#7A7264;--line:#DED7C8;--accent:#D93A16;--ok:#1B7A46}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,sans-serif;padding-bottom:96px;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:18px 14px 0}
+h1{font-family:Bitter;font-size:24px;margin:0 0 4px}
+.muted{color:var(--muted);font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.card h2{font-family:Bitter;font-size:15px;margin:0 0 10px;color:#4A4438}
+label{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-bottom:4px}
+input{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;font:15px Inter;background:#fff;color:var(--ink)}
+input:focus{outline:none;border-color:var(--ink)}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.priceRow{display:grid;grid-template-columns:1fr 1.3fr 96px;gap:6px;margin-bottom:6px}
+.priceRow input{padding:9px 10px;font-size:14px}
+.hdr{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;display:grid;grid-template-columns:1fr 1.3fr 96px;gap:6px}
+.btn{width:100%;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:11px;padding:14px;font-family:Bitter;font-weight:700;font-size:15px;cursor:pointer}
+.btn--ghost{background:#fff;color:var(--ink);border-color:var(--line);margin-top:8px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(243,239,230,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:9}
+.status{margin-top:12px;font-size:13.5px;border-radius:10px;padding:11px 12px;display:none}
+.status.ok{display:block;background:#EAF6EF;color:var(--ok)}
+.status.err{display:block;background:#FBEDEA;color:#9B2E17}
+.hint{font-size:12.5px;color:var(--muted);margin-top:8px}
+a{color:var(--accent)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Керування цінами</h1>
+  <p class="muted">ШинOFF · Вінниця</p>
+
+  <div class="card" id="loginCard">
+    <h2>Вхід</h2>
+    <label for="pass">Пароль</label>
+    <input type="password" id="pass" autocomplete="current-password" placeholder="••••••">
+    <button class="btn" id="loginBtn" style="margin-top:12px">Увійти</button>
+    <p class="hint">Пароль видає розробник. Забули — напишіть, скинемо новий.</p>
+  </div>
+
+  <div id="editor" class="hidden">
+    <div class="card">
+      <h2>Ціна сезону</h2>
+      <div class="gr">
+        <div><label>Зима (за колесо)</label><input id="winter" placeholder="420 ₴"></div>
+        <div><label>Літо (за колесо)</label><input id="summer" placeholder="380 ₴"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Прайс</h2>
+      <div class="hdr"><span>Назва</span><span>Що входить</span><span>Ціна</span></div>
+      <div id="rowsBox"></div>
+      <button class="btn btn--ghost" id="addRow">+ додати рядок</button>
+    </div>
+
+    <div class="status" id="status"></div>
+    <p class="hint">Після збереження сайт оновиться за 1–2 хвилини. Оновіть сторінку сайту, щоб побачити.</p>
+  </div>
+</div>
+
+<div class="bar hidden" id="bar"><button class="btn" id="saveBtn">Зберегти</button></div>
+
+<script>
+(() => {
+  const FN = '/.netlify/functions/save-price';
+  const CSV = '/data/prices.csv';
+  const $ = s => document.querySelector(s);
+  const status = (m, ok) => { const e = $('#status'); e.className = 'status ' + (ok ? 'ok' : 'err'); e.textContent = m; };
+  let rows = [];
+
+  const parse = txt => {
+    const out = [];
+    txt.replace(/^\uFEFF/, '').trim().split(/\r?\n/).forEach((line, i) => {
+      const c = line.split(';');
+      const k = (c[0] || '').trim(), v = (c[1] || '').trim(), p = (c[2] || '').trim();
+      if (!k) return;
+      const low = k.toLowerCase();
+      if (i === 0 && /ключ|розділ/.test(low)) return;
+      if (low === 'зима') { $('#winter').value = p; return; }
+      if (low === 'літо' || low === 'лито') { $('#summer').value = p; return; }
+      out.push({ name: k, desc: v === '-' ? '' : v, price: p });
+    });
+    return out;
+  };
+
+  const draw = () => {
+    $('#rowsBox').innerHTML = rows.map((r, i) => `
+      <div class="priceRow" data-i="${i}">
+        <input data-f="name" value="${(r.name || '').replace(/"/g, '&quot;')}" placeholder="R16–R17">
+        <input data-f="desc" value="${(r.desc || '').replace(/"/g, '&quot;')}" placeholder="монтаж, балансування">
+        <input data-f="price" value="${(r.price || '').replace(/"/g, '&quot;')}" placeholder="420 ₴">
+      </div>`).join('');
+  };
+
+  const collect = () => {
+    const out = [];
+    document.querySelectorAll('#rowsBox .priceRow').forEach(el => {
+      out.push({
+        name: el.querySelector('[data-f=name]').value.trim(),
+        desc: el.querySelector('[data-f=desc]').value.trim(),
+        price: el.querySelector('[data-f=price]').value.trim()
+      });
+    });
+    rows = out.filter(r => r.name);
+  };
+
+  const open = () => {
+    $('#loginCard').classList.add('hidden');
+    $('#editor').classList.remove('hidden');
+    $('#bar').classList.remove('hidden');
+    if (!rows.length) {
+      fetch(CSV + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(r => r.text()).then(t => { rows = parse(t); draw(); })
+        .catch(() => status('Не вдалося завантажити прайс', false));
+    }
+  };
+
+  const saved = localStorage.getItem('shinoff_pass');
+  if (saved) { $('#pass').value = saved; open(); }
+
+  $('#loginBtn').onclick = () => {
+    const p = $('#pass').value.trim();
+    if (p.length < 4) { return; }
+    localStorage.setItem('shinoff_pass', p);
+    open();
+  };
+
+  $('#addRow').onclick = () => { collect(); rows.push({ name: '', desc: '', price: '' }); draw(); };
+
+  $('#saveBtn').onclick = async () => {
+    collect();
+    const body = { password: $('#pass').value.trim(), winter: $('#winter').value.trim(), summer: $('#summer').value.trim(), rows };
+    status('Зберігаю…', true);
+    try {
+      const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json();
+      if (!r.ok || !j.ok) throw new Error(j.error || ('HTTP ' + r.status));
+      status('Збережено. Сайт оновиться за 1–2 хвилини.', true);
+    } catch (e) {
+      status('Помилка: ' + e.message, false);
+    }
+  };
+})();
+</script>
+</body>
+</html>
